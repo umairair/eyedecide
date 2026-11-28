@@ -1,14 +1,14 @@
 # eyedecide
 
-**3rd place overall and the Wolfram Award at cuHacking 6 (2025).** Built solo in 36 hours, competing against 350+ participants, mostly in teams of four.
+**3rd place for Best Overall Project and the Wolfram Award at cuHacking 6 (2025).** Built solo in 36 hours, one of 73 projects submitted.
 
 [Devpost](https://devpost.com/software/eyedecide-4dwxhn) · [Play it](https://eyedecide.vercel.app) (laptop or desktop with a webcam) · [Original hackathon code](https://github.com/umairair/cuhacking2025)
 
 [![CI](https://github.com/umairair/eyedecide/actions/workflows/ci.yml/badge.svg)](https://github.com/umairair/eyedecide/actions/workflows/ci.yml)
 
-eyedecide is a higher-or-lower trivia game you play with your eyes. Two cards, one question ("Richer?", "Who's older?", "More views?"): look at your answer and hold until the line closes around it. It runs on an eye and head tracking pipeline I wrote that works entirely in the browser with an ordinary webcam. No server is involved and no video leaves the machine.
+eyedecide is a higher-or-lower trivia game you play with your eyes. Two cards, one question ("Richer?", "Who's older?", "More views?"): look at your answer and hold until the line closes around it. It runs on an eye and head tracking pipeline, written for this game, that works entirely in the browser with an ordinary webcam. No server is involved and no video leaves the machine.
 
-This repository is a rebuild of the hackathon version, with the tracker split out into a framework-free, tested core.
+This repository is a rebuild of the hackathon version, with the tracker split out into a framework-free, tested core. Against a simulated player with sensor faults injected mid-game, the current qualification run makes 968 picks with none wrong, at a median of 1.68 s per pick. That is regression evidence from a simulation, not a study with real players ([Testing](#testing) has the details).
 
 ## Stack
 

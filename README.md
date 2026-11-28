@@ -10,6 +10,8 @@ eyedecide is a higher-or-lower trivia game you play with your eyes. Two cards, o
 
 This repository is a rebuild of the hackathon version, with the tracker split out into a framework-free, tested core. Against a simulated player with sensor faults injected mid-game, the current qualification run makes 968 picks with none wrong, at a median of 1.68 s per pick. Those numbers come from a simulation; it hasn't been tested in a study with real players yet ([Testing](#testing) has the details).
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/how-it-sees-dark.svg"><img src="docs/images/how-it-sees-light.svg" width="100%" alt="Seen from above, the head turns a little toward the right answer and the eyes turn further; the tracker goes from face points to sensors, fusion, calibration, signal cleanup and a pick after 250 ms of certainty"></picture>
+
 ## Stack
 
 React 18 · TypeScript (strict) · Vite · MediaPipe Face Landmarker (WASM, GPU with CPU fallback) · Vitest · GitHub Actions · Vercel

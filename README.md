@@ -1,6 +1,6 @@
 # eyedecide
 
-**3rd place for Best Overall Project and the Wolfram Award at cuHacking 6 (2025).** Built solo in 36 hours, one of 73 projects submitted.
+Won 3rd place for Best Overall Project and the Wolfram Award at cuHacking 6 (2025). I built the first version alone in 36 hours; 73 projects were submitted.
 
 [Devpost](https://devpost.com/software/eyedecide-4dwxhn) · [Play it](https://eyedecide.vercel.app) (laptop or desktop with a webcam) · [Original hackathon code](https://github.com/umairair/cuhacking2025)
 
@@ -8,7 +8,7 @@
 
 eyedecide is a higher-or-lower trivia game you play with your eyes. Two cards, one question ("Richer?", "Who's older?", "More views?"): look at your answer and hold until the line closes around it. It runs on an eye and head tracking pipeline, written for this game, that works entirely in the browser with an ordinary webcam. No server is involved and no video leaves the machine.
 
-This repository is a rebuild of the hackathon version, with the tracker split out into a framework-free, tested core. Against a simulated player with sensor faults injected mid-game, the current qualification run makes 968 picks with none wrong, at a median of 1.68 s per pick. That is regression evidence from a simulation, not a study with real players ([Testing](#testing) has the details).
+This repository is a rebuild of the hackathon version, with the tracker split out into a framework-free, tested core. Against a simulated player with sensor faults injected mid-game, the current qualification run makes 968 picks with none wrong, at a median of 1.68 s per pick. Those numbers come from a simulation; it hasn't been tested in a study with real players yet ([Testing](#testing) has the details).
 
 ## Stack
 
@@ -34,20 +34,20 @@ Holding your eyes shut for 1.4 s pauses the game (`core/eyes.ts`).
 
 `npm test` runs three suites:
 
-- **`core.test.ts`**: unit tests for dwell, drift correction, filtering, question generation, round dealing, scoring pace and the shipped data.
-- **`tracking.test.ts`**: a simulated player (`core/sim.ts`) with a head, two eyes and a laptop camera that all move, put through heavy breathing, slumping mid-game, glances at the keyboard and heavy eyelids.
-- **`qualification.test.ts`**: eight written requirements (R1 to R8: no wrong picks, no picks while resting, faults isolated rather than obeyed, learning that contradicting clicks can't poison, no needless re-setups, and latency bounds) checked by Monte Carlo over missions with sensor faults injected mid-game. The current run prints 968 picks with 0 wrong, 0 false, a median of 1.68 s and a p95 of 1.81 s.
+- `core.test.ts`: unit tests for dwell, drift correction, filtering, question generation, round dealing, scoring pace and the shipped data.
+- `tracking.test.ts`: a simulated player (`core/sim.ts`) with a head, two eyes and a laptop camera that all move, put through heavy breathing, slumping mid-game, glances at the keyboard and heavy eyelids.
+- `qualification.test.ts`: eight written requirements (R1 to R8: no wrong picks, no picks while resting, faults isolated and ignored, learning that contradicting clicks can't poison, no needless re-setups, and latency bounds) checked by Monte Carlo over missions with sensor faults injected mid-game. The current run prints 968 picks with 0 wrong, 0 false, a median of 1.68 s and a p95 of 1.81 s.
 
-The simulation is a model of a real webcam, not a substitute for one, so the tests guard against regressions rather than prove real-world accuracy.
+The simulation models a real webcam closely enough to catch regressions. It doesn't measure accuracy with real people.
 
 ## Engineering notes
 
-- **Frames never re-render React.** The tracker runs on its own `requestAnimationFrame` loop in `tracking/InputHub.ts`. Dwell progress is written straight to a CSS variable on each card (`useBinaryChoice` in `hooks.tsx`), and React only hears about it when the focused side changes.
-- **One input everywhere.** Every screen is a left/right choice through the same hook, fed by gaze, the arrow keys or a click, so the mouse and keyboard work on every screen without separate code paths.
-- **Camera start is race-safe.** Each start gets a session number, so a start overtaken by the player switching to the mouse mid permission prompt or mid model load never turns the camera on behind their back.
-- **Load only what's needed.** MediaPipe is a dynamic import preloaded in the background, its WASM runtime is copied into `public/` on install instead of coming from a CDN, and flag images are emitted as separate files fetched on demand rather than inlined into the bundle.
-- **No live APIs at runtime.** Question data ships as JSON snapshots built offline by `scripts/build-data.mjs` from the sources in `scripts/sources.mjs` (Forbes, Wikidata, Wikipedia pageviews, SteamCharts, World Bank and others). A source that fails keeps its previous snapshot.
-- **Difficulty by rank.** Pairs are chosen by how far apart they rank within a deck, not by raw value, so the difficulty curve feels the same whether the question is about net worth or animal speed. Rounds get harder as the score climbs, with a close call worth double points and a breather every five rounds.
+- Frames never re-render React. The tracker runs on its own `requestAnimationFrame` loop in `tracking/InputHub.ts`. Dwell progress is written straight to a CSS variable on each card (`useBinaryChoice` in `hooks.tsx`), and React only hears about it when the focused side changes.
+- Every screen is a left/right choice through the same hook, fed by gaze, the arrow keys or a click, so the mouse and keyboard work on every screen without separate code paths.
+- Each camera start gets a session number, so a start overtaken by the player switching to the mouse mid permission prompt or mid model load never turns the camera on behind their back.
+- MediaPipe is a dynamic import preloaded in the background, and its WASM runtime is copied into `public/` on install, so it doesn't come from a CDN. Flag images are separate files fetched when needed, which keeps them out of the bundle.
+- The game calls no live APIs. Question data ships as JSON snapshots built offline by `scripts/build-data.mjs` from the sources in `scripts/sources.mjs` (Forbes, Wikidata, Wikipedia pageviews, SteamCharts, World Bank and others). A source that fails keeps its previous snapshot.
+- Pairs are chosen by how far apart they rank within a deck, so the difficulty curve feels the same whether the question is about net worth or animal speed. Rounds get harder as the score climbs, with a close call worth double points and a breather every five rounds.
 
 ### Constraints the tests depend on
 
